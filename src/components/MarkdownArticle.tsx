@@ -19,8 +19,7 @@ const components: Components = {
   a: ({ children, href }) => (
     <a
       href={href}
-      target="_blank"
-      rel="noopener noreferrer"
+      {...(href?.startsWith("/") ? {} : { target: "_blank", rel: "noopener noreferrer" })}
       className="font-semibold text-accent underline decoration-accent/30 decoration-2 underline-offset-4 transition-colors hover:decoration-accent"
     >
       {children}

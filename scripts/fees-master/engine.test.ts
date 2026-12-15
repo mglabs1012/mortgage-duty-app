@@ -161,3 +161,21 @@ test("every instrument evaluates without throwing and asks for sensible fields",
   }
   assert.ok(INSTRUMENTS.length > 350);
 });
+
+test("mortgage calculator: 30% surcharge up to Rs. 10 lakh, 33% above; receipt unchanged", async () => {
+  const { computeDuty: rm } = await import("../../src/lib/stampDuty.ts");
+  assert.equal(rm(1425000, "Standard").grandTotal, 12363); // verified e-GRAS receipt
+  const small = rm(500000, "Standard");
+  assert.equal(small.surchargeTotal, 375); // 30% of 1,250
+  assert.equal(small.grandTotal, 1250 + 375 + 2500 + 500);
+  assert.equal(rm(1000000, "Standard").surchargeTotal, 750); // exactly Rs. 10 lakh stays at 30%
+  assert.equal(rm(1000001, "Standard").surchargeTotal, 825); // above it: 33%
+});
+
+test("mortgage calculator and All Deeds engine agree on every loan amount", async () => {
+  const { computeDuty: rm } = await import("../../src/lib/stampDuty.ts");
+  for (const amount of [60000, 250000, 999999, 1000000, 1500000, 4000000, 25000000, 600000000, 900000000]) {
+    assert.equal(rm(amount, "Standard").grandTotal, run("S193", { amount }).total, `standard ${amount}`);
+    assert.equal(rm(amount, "MSME").grandTotal, run("S196", { amount }).total, `msme ${amount}`);
+  }
+});

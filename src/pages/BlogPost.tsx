@@ -12,6 +12,7 @@ import {
   FileText,
   HelpCircle,
   ListTree,
+  Printer,
   Share2,
 } from "lucide-react";
 import { POSTS, getPostBySlug } from "../data/posts";
@@ -179,6 +180,16 @@ export default function BlogPost() {
         <Share2 className="h-3.5 w-3.5" />
         Share
       </motion.button>
+      <motion.button
+        type="button"
+        whileTap={{ scale: 0.95 }}
+        onClick={() => window.print()}
+        aria-label="Print or save as PDF"
+        className="flex flex-1 items-center justify-center gap-2 rounded-xl border border-line bg-surface py-2.5 text-xs font-semibold text-ink transition-colors hover:bg-surface-2"
+      >
+        <Printer className="h-3.5 w-3.5" />
+        Print
+      </motion.button>
     </>
   );
 
@@ -236,6 +247,9 @@ export default function BlogPost() {
             </span>
             <span className="opacity-40">·</span>
             <time dateTime={post.meta.date}>{post.meta.dateLabel}</time>
+            <span className="hidden w-full text-xs print:order-last print:block">
+              {SITE_URL.replace("https://", "")}/blog/{post.meta.slug}
+            </span>
             <span className="opacity-40">·</span>
             <span className="inline-flex items-center gap-1">
               <Clock className="h-3.5 w-3.5" /> {post.meta.readingTime}
@@ -294,7 +308,7 @@ export default function BlogPost() {
       </div>
 
       {/* ---------------- Body ---------------- */}
-      <div className="mx-auto grid w-full max-w-6xl grid-cols-1 gap-8 px-4 pt-6 sm:px-6 lg:grid-cols-[minmax(0,1fr)_280px] lg:gap-10 lg:px-8 lg:pt-10">
+      <div className="mx-auto grid w-full max-w-6xl grid-cols-1 gap-8 px-4 pt-6 print:block print:px-0 sm:px-6 lg:grid-cols-[minmax(0,1fr)_280px] lg:gap-10 lg:px-8 lg:pt-10">
         <article className="flex min-w-0 flex-col gap-6">
           <div className="card px-5 py-7 sm:px-9 sm:py-10 lg:px-12">
             {sections.map((section, i) => (
@@ -326,7 +340,18 @@ export default function BlogPost() {
                   Frequently asked questions
                 </h2>
               </div>
-              <FaqAccordion items={post.faq} />
+              <div className="no-print">
+                <FaqAccordion items={post.faq} />
+              </div>
+              {/* Print shows every answer, not just the open one */}
+              <dl className="print-faq hidden print:block">
+                {post.faq.map((f) => (
+                  <div key={f.q} className="mb-3">
+                    <dt className="font-semibold text-ink">{f.q}</dt>
+                    <dd className="mt-1 text-ink-2">{f.a}</dd>
+                  </div>
+                ))}
+              </dl>
             </section>
           </Reveal>
 

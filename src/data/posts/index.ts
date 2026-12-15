@@ -4,6 +4,7 @@ import { post as msmeStampDutyConcessionRajasthan } from "./msme-stamp-duty-conc
 import { post as payStampDutyOnlineEgrasRajasthan } from "./pay-stamp-duty-online-egras-rajasthan";
 import { post as documentsRequiredMortgageRegistrationRajasthan } from "./documents-required-mortgage-registration-rajasthan";
 import { post as furtherChargeAdditionalLoanStampDutyRajasthan } from "./further-charge-additional-loan-stamp-duty-rajasthan";
+import { post as rajasthanMortgageStampDutyNotificationsCirculars } from "./rajasthan-mortgage-stamp-duty-notifications-circulars";
 
 export const POSTS: Post[] = [
   rajasthanMortgageStampDutyCalculator2026,
@@ -11,6 +12,7 @@ export const POSTS: Post[] = [
   payStampDutyOnlineEgrasRajasthan,
   documentsRequiredMortgageRegistrationRajasthan,
   furtherChargeAdditionalLoanStampDutyRajasthan,
+  rajasthanMortgageStampDutyNotificationsCirculars,
 ].sort((a, b) => b.meta.date.localeCompare(a.meta.date));
 
 export function getPostBySlug(slug: string): Post | undefined {
