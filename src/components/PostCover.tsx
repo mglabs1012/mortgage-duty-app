@@ -1,4 +1,4 @@
-import { BookOpenText, ClipboardCheck, CreditCard, Factory, Layers, type LucideIcon } from "lucide-react";
+import { BookOpenText, ClipboardCheck, CreditCard, Factory, Layers, ScrollText, type LucideIcon } from "lucide-react";
 
 type CoverStyle = { gradient: string; icon: LucideIcon };
 
@@ -8,6 +8,7 @@ const COVERS: Record<string, CoverStyle> = {
   "How-To": { gradient: "from-sky-500 via-blue-700 to-slate-900", icon: CreditCard },
   Checklist: { gradient: "from-amber-500 via-orange-600 to-rose-900", icon: ClipboardCheck },
   "Further Charge": { gradient: "from-violet-500 via-indigo-700 to-slate-900", icon: Layers },
+  Circulars: { gradient: "from-rose-500 via-fuchsia-800 to-slate-900", icon: ScrollText },
 };
 const FALLBACK: CoverStyle = COVERS.Guide;
 

@@ -32,6 +32,9 @@ import {
   CSI_CHARGE,
   CSI_MIN_LOAN,
   SURCHARGE_RATES,
+  SURCHARGE_RATES_UPTO_10L,
+  SURCHARGE_SLAB_LIMIT,
+  surchargeTotalRate,
   STAMP_RATE,
   STAMP_CAP,
   REG_RATE,
@@ -293,9 +296,9 @@ export default function Calculator() {
       `Date: ${today}`,
       `------------------------------`,
       `Stamp Duty Payable: ${inr(d.stampDuty)}`,
-      `Infrastructure Surcharge (${pct(SURCHARGE_RATES.infrastructure)}%): ${inr(d.infraSurcharge)}`,
-      `Cow Protection Surcharge (${pct(SURCHARGE_RATES.cowProtection)}%): ${inr(d.cowSurcharge)}`,
-      `Natural Calamity Surcharge (${pct(SURCHARGE_RATES.naturalCalamity)}%): ${inr(d.calamitySurcharge)}`,
+      `Infrastructure Surcharge (${pct(d.surchargeRates.infrastructure)}%): ${inr(d.infraSurcharge)}`,
+      `Cow Protection Surcharge (${pct(d.surchargeRates.cowProtection)}%): ${inr(d.cowSurcharge)}`,
+      `Natural Calamity Surcharge (${pct(d.surchargeRates.naturalCalamity)}%): ${inr(d.calamitySurcharge)}`,
       `Registration Fee: ${inr(d.regFee)}`,
       `CSI Charges: ${inr(d.csi)}`,
       `------------------------------`,
@@ -362,10 +365,8 @@ export default function Calculator() {
     },
     {
       label: "Surcharges",
-      value: `${pct(
-        SURCHARGE_RATES.infrastructure + SURCHARGE_RATES.cowProtection + SURCHARGE_RATES.naturalCalamity
-      )}%`,
-      note: "of stamp duty",
+      value: `${pct(surchargeTotalRate(d.surchargeRates))}%`,
+      note: `of SD · ${loanAmount > SURCHARGE_SLAB_LIMIT ? "above" : "up to"} ₹10L`,
     },
     { label: "Registration", value: `${pct(REG_RATE)}%`, note: `cap ${inr(REG_CAP)}` },
     { label: "CSI portal", value: inr(CSI_CHARGE), note: `above ${inr(CSI_MIN_LOAN)}` },
@@ -383,9 +384,11 @@ export default function Calculator() {
     {
       icon: ShieldCheck,
       title: "Three surcharges",
-      body: `Infrastructure ${pct(SURCHARGE_RATES.infrastructure)}% + Cow Protection ${pct(
-        SURCHARGE_RATES.cowProtection
-      )}% + Natural Calamity ${pct(SURCHARGE_RATES.naturalCalamity)}%, all levied on the stamp duty.`,
+      body: `Infrastructure ${pct(SURCHARGE_RATES_UPTO_10L.infrastructure)}% (${pct(
+        SURCHARGE_RATES.infrastructure
+      )}% above ₹10 lakh) + Cow Protection ${pct(SURCHARGE_RATES.cowProtection)}% + Natural Calamity ${pct(
+        SURCHARGE_RATES.naturalCalamity
+      )}%, all levied on the stamp duty.`,
       color: "var(--viz-2)",
     },
     {
@@ -800,21 +803,21 @@ export default function Calculator() {
                   />
                   <LedgerRow
                     icon={HardHat}
-                    label={`Infrastructure surcharge (${pct(SURCHARGE_RATES.infrastructure)}%)`}
+                    label={`Infrastructure surcharge (${pct(d.surchargeRates.infrastructure)}%)`}
                     hindi="अवस्थापना अधिभार"
                     value={d.infraSurcharge}
                     swatch="var(--viz-2)"
                   />
                   <LedgerRow
                     icon={ShieldCheck}
-                    label={`Cow protection surcharge (${pct(SURCHARGE_RATES.cowProtection)}%)`}
+                    label={`Cow protection surcharge (${pct(d.surchargeRates.cowProtection)}%)`}
                     hindi="गौ संरक्षण अधिभार"
                     value={d.cowSurcharge}
                     swatch="var(--viz-2)"
                   />
                   <LedgerRow
                     icon={AlertTriangle}
-                    label={`Natural calamity surcharge (${pct(SURCHARGE_RATES.naturalCalamity)}%)`}
+                    label={`Natural calamity surcharge (${pct(d.surchargeRates.naturalCalamity)}%)`}
                     hindi="प्राकृतिक आपदा अधिभार"
                     value={d.calamitySurcharge}
                     swatch="var(--viz-2)"

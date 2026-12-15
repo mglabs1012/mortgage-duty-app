@@ -5,6 +5,7 @@ import { BrandMark } from "./BrandMark";
 
 // Kept static (not imported from data/posts) so article bodies stay out of the main bundle.
 const FOOTER_GUIDES = [
+  { slug: "rajasthan-mortgage-stamp-duty-notifications-circulars", label: "Mortgage notifications list" },
   { slug: "rajasthan-mortgage-stamp-duty-calculator-2026", label: "Mortgage stamp duty 2026" },
   { slug: "msme-stamp-duty-concession-rajasthan", label: "MSME concession" },
   { slug: "pay-stamp-duty-online-egras-rajasthan", label: "Pay via e-GRAS" },
